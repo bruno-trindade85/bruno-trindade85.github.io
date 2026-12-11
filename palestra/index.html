@@ -282,7 +282,7 @@ H.aluc=H.compra=H.taref=H.ml=H.pts=0;
 $('#vb').onclick=()=>$('#vf').click();$('#vf').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const v=$('#vv');v.src=URL.createObjectURL(f);v.style.display='block';v.play().catch(()=>{})};
 
 // aprovar ou revisar
-{const m=$('#compra .ms'),a=$('#ap'),r=$('#rv');const go=(b,t,c)=>{k=1;sync(0);[a,r].forEach(x=>x.classList.toggle('sel',x===b));m.textContent=t;m.style.color=c};
+if($('#compra')){const m=$('#compra .ms'),a=$('#ap'),r=$('#rv');const go=(b,t,c)=>{k=1;sync(0);[a,r].forEach(x=>x.classList.toggle('sel',x===b));m.textContent=t;m.style.color=c};
  const pa=()=>go(a,'Comprado. A volta ficou para janeiro.','var(--bad)'),pr=()=>go(r,'Boa! Você viu o erro antes de pagar.','var(--ink)');a.onclick=pa;r.onclick=pr;
  $('#compra').insertAdjacentHTML('beforeend','<i class="a pos" data-at="0" data-shape="ptr" style="left:690px;top:858px;width:80px;height:104px"></i><i class="a pos" data-at="1" data-shape="ptr" style="left:545px;top:936px;width:56px;height:74px"></i>');
  H.compra=(e,n,d)=>{if(!n){m.textContent='';[a,r].forEach(x=>x.classList.remove('sel'))}else if(d)pr()};H.compra.steps=1}
